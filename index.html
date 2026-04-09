@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Pump 34 Quiz</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: Arial;
+            background: #111;
+            color: #eee;
+            padding: 20px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 900px;
+            margin: auto;
+            background: #1b1b1b;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            margin: 8px 0;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #333;
+            color: #fff;
+            cursor: pointer;
+            font-size: 16px;
+            min-height: 48px;
+            white-space: normal;
+        }
+
+        button:hover {
+            background: #555;
+        }
+
+        .correct {
+            background: #14532d !important;
+        }
+
+        .wrong {
+            background: #7f1d1d !important;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #question {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        #review p {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 12px;
+            }
+
+            .card {
+                padding: 16px;
+                border-radius: 10px;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+                line-height: 1.25;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+                line-height: 1.35;
+            }
+
+            p {
+                font-size: 0.98rem;
+                line-height: 1.45;
+            }
+
+            button {
+                padding: 14px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .card {
+                padding: 14px;
+                border-radius: 8px;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+            }
+
+            h3 {
+                font-size: 1rem;
+            }
+
+            button {
+                font-size: 15px;
+                min-height: 46px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Tanker 36 Quiz (Where is The?)</h2>
+        <p id="progress"></p>
+        <h3 id="question"></h3>
+        <div id="answers"></div>
+        <button id="next" class="hidden">Next</button>
+        <button onclick="location.reload()">Restart</button>
+
+        <div id="results" class="hidden">
+            <h2>Results</h2>
+            <p id="score"></p>
+            <div id="review"></div>
+        </div>
+    </div>
+
+    <script>
+        let quiz = [{
+                q: " 2x Portable Radios",
+                a: ["Interior", "Officer Side Front Cabinet 1", "Officer Rear Cabinet 2", "Rear Cabinet 3"],
+                correct: 0
+            },
+{
+                q: " 2x Orange Flashlights",
+                a: ["Interior", "Officer Side Front Cabinet 1", "Officer Rear Cabinet 2", "Rear Cabinet 3"],
+                correct: 0
+            },
+{
+                q: " Fire Extinguisher",
+                a: ["Interior", "Officer Side Front Cabinet 1", "Officer Rear Cabinet 2", "Rear Cabinet 3"],
+                correct: 0
+            },
+{
+                q: " 150mm Hard Suction Gasket",
+                a: ["Interior", "Officer Side Front Cabinet 1", "Officer Rear Cabinet 2", "Rear Cabinet 3"],
+                correct: 0
+            },
+{
+                q: " Brake Depression Stick",
+                a: ["Interior", "Officer Side Front Cabinet 1", "Officer Rear Cabinet 2", "Rear Cabinet 3"],
+                correct: 0
+            },
+{
+                q: " Water Supply Safety Vest",
+                a: ["Interior", "Officer Side Front Cabinet 1", "Officer Rear Cabinet 2", "Rear Cabinet 3"],
+                correct: 0
+            },
+{
+                q: " Flashlight",
+                a: ["Interior", "Officer Side Front Cabinet 1", "Officer Rear Cabinet 2", "Rear Cabinet 3"],
+                correct: 0
+            },
+            {
+                q: " 4x Stortz and 2x Hose Wrenches",
+                a: [" Officer Side Pump Panel", "Rear Cabinet 4", "Rear Hose Bed", "Drivers Rear Cabinet 5"],
+                correct: 0
+            },
+            {
+                q: " 2x Life Jackets",
+                a: [" Officer Side Front Cabinet 1", "Rear Cabinet 4", "Rear Hose Bed", "Drivers Rear Cabinet 5"],
+                correct: 0
+            },
+            {
+                q: " Adaptor 150mm x 100mm Stortz",
+                a: [" Officer Side Front Cabinet 1", "Rear Cabinet 4", "Rear Hose Bed", "Drivers Rear Cabinet 5"],
+                correct: 0
+            },
+            {
+                q: " Adaptor 65mm Double Female x 100mm Stortz",
+                a: [" Officer Side Front Cabinet 1", "Rear Cabinet 4", "Rear Hose Bed", "Drivers Rear Cabinet 5"],
+                correct: 0
+            },
+            {
+                q: " 150mm Basket Suction Strainer",
+                a: [" Officer Side Front Cabinet 1", "Rear Cabinet 4", "Rear Hose Bed", "Drivers Rear Cabinet 5"],
+                correct: 0
+            },
+            {
+                q: " Ground Monitor",
+                a: [" Officer Side Front Cabinet 1", "Rear Cabinet 4", "Rear Hose Bed", "Drivers Rear Cabinet 5"],
+                correct: 0
+            },
+            {
+                q: " Boster Cabels and Utility Rope",
+                a: [" Officer Side Front Cabinet 1", "Rear Cabinet 4", "Rear Hose Bed", "Drivers Rear Cabinet 5"],
+                correct: 0
+            },
+            {
+                q: " 2x 50ft x 45mm with Jet Siphon Ring Pre Connected",
+                a: [" Officer Side Front Cabinet 1", "Rear Cabinet 4", "Rear Hose Bed", "Drivers Rear Cabinet 5"],
+                correct: 0
+            },
+
+            {
+                q: " Gated Wye 100mm Stortz x 65mm x 65mm",
+                a: [" Officer Side Cabinet 1", "Rear Cabinet 4", "Rear Hose Bed", "Drivers Rear Cabinet 5"],
+                correct: 0
+            },
+            {
+                q: " Vortex Ball with Chain",
+                a: [" Officer Side Cabinet 1", "Rear Cabinet 4", "Rear Hose Bed", "Drivers Rear Cabinet 5"],
+                correct: 0
+            },
+
+            {
+                q: " Port a Tank",
+                a: [" Officer Side Exterior", "Driver Rear Cabinet 5", "Driver Front Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+        {
+                q: " 150mm Hard Suction",
+                a: [" Officer Side Exterior", "Driver Rear Cabinet 5", "Officer Side Cabinet 1", "Cabinet 2"],
+                correct: 0
+            },
+        {
+                q: " 100mm Hard Suction",
+                a: [" Officer Side Exterior", "Driver Rear Cabinet 5", "Driver Front Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Ear Muffs",
+                a: [" Officer Side Rear Cabinet 2", "Driver Rear Cabinet 5", "Driver Front Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Portable Pump",
+                a: [" Officer Side Rear Cabinet 2", "Driver Rear Cabinet 5", "Officer Side Cabinet 1", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 8x Traffic Cones",
+                a: [" Rear Tail Board", "Driver Rear Cabinet 5", "Driver Front Cabinet 6", "Officer Side Cabinet 1"],
+                correct: 0
+            },
+            {
+                q: " Adaptors, 65mm Double Femal",
+                a: [" Driver Side Front Cabinet 4", "Driver Rear Cabinet 5", "Officer Side Cabinet 1", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 100mm x 100mm Stortz Hydrant Gate",
+                a: [" Driver Side Front Cabinet 4", "Driver Rear Cabinet 5", "Driver Front Cabinet 6", "Officer Side Cabinet 1"],
+                correct: 0
+            },
+            {
+                q: " Hydrant Bag",
+                a: [" Driver Side Front Cabinet 4", "Officer Side Cabinet 1", "Driver Front Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Dead Blow Hammer",
+                a: [" Driver Side Front Cabinet 4", "Cross Lay Hose Bed", "Driver Front Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Bolt Cutter",
+                a: [" Driver Side Front Cabinet 4", "Officer Side Cabinet 1", "Driver Front Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Fire Axe",
+                a: [" Driver Side Front Cabinet 4", "Driver Rear Cabinet 5", "Driver Front Cabinet 6", "Officer Side Cabinet 1"],
+                correct: 0
+            },
+            {
+                q: " Cutters Edge Saw with Gas Can",
+                a: [" Driver Side Front Cabinet 4", "Cross Lay Hose Bed", "Officer Side Cabinet 1", "Driver Side Pump Panel"],
+                correct: 0
+            },
+            {
+                q: " 65mm Female Cap",
+                a: [" Driver Side Front Cabinet 4", "Driver Rear Cabinet 5", "Officer Side Cabinet 1", "Driver Side Pump Panel"],
+                correct: 0
+            },
+            {
+                q: " 65mm x 38mm Adaptor",
+                a: [" Driver Side Front Cabinet 4", "Driver Rear Cabinet 5", "Driver Front Cabinet 6", "Driver Side Pump Panel"],
+                correct: 0
+            },
+
+            {
+                q: " 25ft High Vol Hose",
+                a: [" Driver Side Front Cabinet 4", "Cross Lay Hose Bed", "Driver Front Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " Set of Irons",
+                a: [" Driver Side Front Cabinet 4", "Driver Rear Cabinet 5", "Driver Front Cabinet 6", "Driver Side Pump Panel"],
+                correct: 0
+            },
+            {
+                q: " Pelican Portable Light Box",
+                a: [" Driver Side Front Cabinet 4", "Driver Rear Cabinet 5", "Driver Front Cabinet 6", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 65mm x 38mm x 38mm Gated Wye",
+                a: [" Driver Side Pump Panel", "Driver Front Cabinet 6", "Rear Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+           {
+                q: " 2x Hose Wrench",
+                a: [" Driver Side Pump Panel", "Driver Front Cabinet 6", "Rear Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+           {
+                q: " 2x Rubber Wheel Chocks",
+                a: [" Driver Side Pump Panel", "Driver Front Cabinet 6", "Rear Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+            {
+                q: " 38mm Automatic Nozzle",
+                a: [" Cross Lay Hose Bed ", "Driver Rear Cabinet 5", "Officer Side Cabinet 1", "Driver Side Pump Panel"],
+                correct: 0
+            },
+            {
+                q: " Deck Gun",
+                a: [" Cross Lay Hose Bed ", "Officer Side Cabinet 1", "Rear Cabinet 4", "Cabinet 2"],
+                correct: 0
+            },
+
+         
+        ];
+
+        function shuffleArray(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+        }
+
+        function randomFrom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function balanceAnswerPositions(questions) {
+            const slotCounts = [0, 0, 0, 0];
+
+            return questions.map(q => {
+                const correctText = q.a[q.correct];
+                const wrongAnswers = q.a.filter((_, i) => i !== q.correct);
+
+                shuffleArray(wrongAnswers);
+
+                const minCount = Math.min(...slotCounts);
+                const candidateSlots = [];
+                for (let i = 0; i < 4; i++) {
+                    if (slotCounts[i] === minCount) candidateSlots.push(i);
+                }
+
+                const correctSlot = randomFrom(candidateSlots);
+                slotCounts[correctSlot]++;
+
+                const newAnswers = [];
+                let wrongIndex = 0;
+
+                for (let i = 0; i < 4; i++) {
+                    if (i === correctSlot) newAnswers.push(correctText);
+                    else newAnswers.push(wrongAnswers[wrongIndex++]);
+                }
+
+                return {
+                    q: q.q,
+                    a: newAnswers,
+                    correct: correctSlot
+                };
+            });
+        }
+
+        shuffleArray(quiz);
+        quiz = balanceAnswerPositions(quiz);
+
+        let current = 0,
+            score = 0,
+            userAnswers = [];
+
+        function loadQuestion() {
+            document.getElementById("next").classList.add("hidden");
+            const q = quiz[current];
+            document.getElementById("question").innerText = q.q;
+            document.getElementById("progress").innerText = `${current+1}/${quiz.length}`;
+            const answersDiv = document.getElementById("answers");
+            answersDiv.innerHTML = "";
+
+            q.a.forEach((ans, i) => {
+                const btn = document.createElement("button");
+                btn.innerText = ans;
+                btn.onclick = () => selectAnswer(i);
+                answersDiv.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(i) {
+            const correct = quiz[current].correct;
+            const buttons = document.querySelectorAll("#answers button");
+
+            buttons.forEach((b, index) => {
+                b.disabled = true;
+                if (index === correct) b.classList.add("correct");
+                if (index === i && i !== correct) b.classList.add("wrong");
+            });
+
+            if (i === correct) score++;
+
+            userAnswers.push({
+                q: quiz[current].q,
+                your: quiz[current].a[i],
+                correct: quiz[current].a[correct],
+                isCorrect: i === correct
+            });
+
+            document.getElementById("next").classList.remove("hidden");
+        }
+
+        document.getElementById("next").onclick = () => {
+            current++;
+            if (current < quiz.length) loadQuestion();
+            else showResults();
+        };
+
+        function showResults() {
+            document.getElementById("question").style.display = "none";
+            document.getElementById("answers").style.display = "none";
+            document.getElementById("next").style.display = "none";
+
+            document.getElementById("results").classList.remove("hidden");
+            document.getElementById("score").innerText = `Score: ${score}/${quiz.length}`;
+
+            const review = document.getElementById("review");
+            review.innerHTML = "";
+
+            userAnswers.forEach(r => {
+                const div = document.createElement("div");
+                div.innerHTML = `
+      <p><b>${r.q}</b><br>
+      Your: ${r.your}<br>
+      Correct: ${r.correct}<br>
+      ${r.isCorrect ? "✅" : "❌"}</p>`;
+                review.appendChild(div);
+            });
+        }
+
+        loadQuestion();
+    </script>
+</body>
+
+</html>
